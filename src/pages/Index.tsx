@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -14,6 +15,8 @@ import {
 import heroImage from "@/assets/hero-retirement.jpg";
 
 const Index = () => {
+  const navigate = useNavigate();
+  
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
@@ -26,7 +29,7 @@ const Index = () => {
           <div className="flex items-center gap-4">
             <Button variant="ghost">How It Works</Button>
             <Button variant="ghost">About</Button>
-            <Button variant="hero">Get Started</Button>
+            <Button variant="hero" onClick={() => navigate("/questionnaire")}>Get Started</Button>
           </div>
         </div>
       </nav>
@@ -50,7 +53,7 @@ const Index = () => {
               empowering you to compare products and understand your options for a better retirement.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="lg" className="text-base">
+              <Button variant="hero" size="lg" className="text-base" onClick={() => navigate("/questionnaire")}>
                 Start Your Journey <ArrowRight className="ml-2" />
               </Button>
               <Button variant="outline" size="lg" className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary">
@@ -299,7 +302,12 @@ const Index = () => {
             <p className="text-lg text-primary-foreground/90 mb-8 leading-relaxed">
               Join thousands of Australians who are making smarter retirement decisions with RetireMate.
             </p>
-            <Button variant="hero" size="lg" className="text-base bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+            <Button 
+              variant="hero" 
+              size="lg" 
+              className="text-base bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+              onClick={() => navigate("/questionnaire")}
+            >
               Get Started Now <ArrowRight className="ml-2" />
             </Button>
           </div>
