@@ -1,21 +1,68 @@
+/** Tiered fee structure for funds with balance-based fee tiers */
+export interface TieredFee {
+  tier: string;
+  minBalance: number;
+  maxBalance?: number;
+  adminFee: number;
+  investmentFee: number;
+  totalFee: number;
+}
+
+/** Insurance coverage details for a super fund */
+export interface InsuranceDetails {
+  deathCover?: number;
+  tpdCover?: number;
+  incomeProtection?: number;
+  premium?: number;
+}
+
+/** Asset allocation breakdown as percentages (should sum to 100%) */
+export interface AssetAllocation {
+  cash: number;
+  fixedInterest: number;
+  australianEquities: number;
+  internationalEquities: number;
+  property: number;
+  alternatives: number;
+}
+
 export interface SuperFund {
   id: string;
   fundName: string;
   productName: string;
   logo: string;
-  fees: {
+  
+  /** 11-digit Australian Business Number */
+  abn?: string;
+  /** Format: XX-XXX-XXX or XX-XXX-XXXXXX */
+  usi?: string;
+  
+  /** Standard fee structure (mutually exclusive with tieredFees) */
+  fees?: {
     admin: number;
     investment: number;
     total: number;
   };
+  /** Balance-based fee tiers (mutually exclusive with fees) */
+  tieredFees?: TieredFee[];
+  
   returns: {
     oneYear: number;
     threeYear: number;
     fiveYear: number;
   };
+  
   riskProfile: "Conservative" | "Balanced" | "Growth" | "High Growth";
   minBalance: number;
   features: string[];
+  
+  /** ESG rating score 0-100 */
+  esgRating?: number;
+  
+  insuranceDetails?: InsuranceDetails;
+  assetAllocation?: AssetAllocation;
+  website?: string;
+  lastUpdated?: Date;
 }
 
 export const superFunds: SuperFund[] = [
@@ -258,6 +305,25 @@ export interface UserProfile {
   insuranceNeeded: boolean;
 }
 
+/**
+ * Calculates suitability score for a super fund based on user profile preferences.
+ * 
+ * Scoring Algorithm:
+ * - Risk profile matching: 40 points (baseline for risk compatibility)
+ * - Fees score: 30 points (lower fees = higher score)
+ * - Returns score: 20 points (5-year performance)
+ * - Minimum balance: 10 points (if user meets fund minimum)
+ * 
+ * Optional Bonuses (when profile flags are enabled):
+ * - ESG rating bonus: 0-15 points (when ethicalInvesting=true, based on esgRating field)
+ * - Insurance bonus: 5-10 points (when insuranceNeeded=true, based on insuranceDetails coverage)
+ * 
+ * Total score is capped at 100 points.
+ * 
+ * @param fund - The super fund to evaluate
+ * @param profile - User's investment profile and preferences
+ * @returns Suitability score between 0-100
+ */
 export function calculateSuitability(fund: SuperFund, profile: UserProfile): number {
   let score = 0;
   
@@ -281,13 +347,25 @@ export function calculateSuitability(fund: SuperFund, profile: UserProfile): num
     score += 10;
   }
   
-  // Fees score (30 points) - lower is better
+  // Fees score (30 points) - lower is better, consider tiered fees if available
+  const effectiveFees = (() => {
+    if (fund.tieredFees && fund.tieredFees.length > 0) {
+      // Find appropriate tier based on user's current balance
+      const tier = fund.tieredFees.find(
+        t => profile.currentBalance >= t.minBalance && 
+             (t.maxBalance === undefined || profile.currentBalance < t.maxBalance)
+      );
+      return tier ? tier.totalFee : fund.tieredFees[0].totalFee;
+    }
+    return fund.fees?.total ?? 1.5; // Default to high fee if not specified
+  })();
+  
   const avgFees = 1.1;
-  if (fund.fees.total < 0.9) {
+  if (effectiveFees < 0.9) {
     score += 30;
-  } else if (fund.fees.total < 1.0) {
+  } else if (effectiveFees < 1.0) {
     score += 25;
-  } else if (fund.fees.total < avgFees) {
+  } else if (effectiveFees < avgFees) {
     score += 20;
   } else {
     score += 10;
@@ -309,14 +387,28 @@ export function calculateSuitability(fund: SuperFund, profile: UserProfile): num
     score += 10;
   }
   
-  // Ethical investing bonus
-  if (profile.ethicalInvesting && fund.fundName.includes("Ethical")) {
-    score += 15;
+  // ESG rating bonus (0-15 points) when ethical investing preference is active
+  if (profile.ethicalInvesting && fund.esgRating !== undefined) {
+    // ESG rating is 0-100, convert to 0-15 bonus points
+    const esgBonus = Math.round((fund.esgRating / 100) * 15);
+    score += Math.min(esgBonus, 15);
   }
-  
-  // Insurance bonus
-  if (profile.insuranceNeeded && fund.features.some(f => f.toLowerCase().includes("insurance"))) {
-    score += 5;
+
+  // Insurance bonus (5-10 points) when insurance is needed
+  if (profile.insuranceNeeded && fund.insuranceDetails) {
+    // Check coverage completeness for bonus calculation
+    const hasDeathCover = fund.insuranceDetails.deathCover !== undefined;
+    const hasTPD = fund.insuranceDetails.tpdCover !== undefined;
+    const hasIncomeProtection = fund.insuranceDetails.incomeProtection !== undefined;
+    
+    // More complete coverage = higher bonus
+    if (hasDeathCover && hasTPD && hasIncomeProtection) {
+      score += 10; // Full coverage bonus
+    } else if (hasDeathCover || hasTPD) {
+      score += 7; // Partial coverage bonus
+    } else {
+      score += 5; // Basic insurance available
+    }
   }
   
   return Math.min(score, 100);

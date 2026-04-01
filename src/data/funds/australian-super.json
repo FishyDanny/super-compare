@@ -1,0 +1,44 @@
+{
+  "id": "australian-super",
+  "fundName": "AustralianSuper",
+  "productName": "AustralianSuper Balanced",
+  "logo": "/logos/australian-super.svg",
+  "abn": "65714394898",
+  "usi": "65-714-394-898",
+  "website": "https://www.australiansuper.com",
+  "fees": {
+    "admin": 156,
+    "investment": 0.56,
+    "total": 1.08
+  },
+  "returns": {
+    "oneYear": 14.1,
+    "threeYear": 7.74,
+    "fiveYear": 8.07
+  },
+  "riskProfile": "Balanced",
+  "minBalance": 0,
+  "features": [
+    "Insurance available",
+    "Mobile app",
+    "Digital advice",
+    "Income protection",
+    "Salary sacrifice"
+  ],
+  "esgRating": 75,
+  "insuranceDetails": {
+    "deathCover": 200000,
+    "tpdCover": 200000,
+    "incomeProtection": 10000,
+    "premium": 2.5
+  },
+  "assetAllocation": {
+    "cash": 8,
+    "fixedInterest": 10,
+    "australianEquities": 21,
+    "internationalEquities": 35,
+    "property": 8,
+    "alternatives": 18
+  },
+  "lastUpdated": "2026-04-01T00:00:00Z"
+}

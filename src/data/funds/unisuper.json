@@ -1,0 +1,44 @@
+{
+  "id": "unisuper",
+  "fundName": "UniSuper",
+  "productName": "UniSuper Accumulation 1",
+  "logo": "/logos/unisuper.svg",
+  "abn": "91385943850",
+  "usi": "91-385-943-850",
+  "website": "https://www.unisuper.com.au",
+  "fees": {
+    "admin": 117,
+    "investment": 0.52,
+    "total": 0.92
+  },
+  "returns": {
+    "oneYear": 13.7,
+    "threeYear": 7.8,
+    "fiveYear": 8.5
+  },
+  "riskProfile": "Growth",
+  "minBalance": 0,
+  "features": [
+    "Insurance available",
+    "Mobile app",
+    "Digital advice",
+    "Higher education sector focus",
+    "Pension transition options"
+  ],
+  "esgRating": 82,
+  "insuranceDetails": {
+    "deathCover": 225000,
+    "tpdCover": 225000,
+    "incomeProtection": 11250,
+    "premium": 2.6
+  },
+  "assetAllocation": {
+    "cash": 6,
+    "fixedInterest": 9,
+    "australianEquities": 22,
+    "internationalEquities": 38,
+    "property": 12,
+    "alternatives": 13
+  },
+  "lastUpdated": "2026-04-01T00:00:00Z"
+}

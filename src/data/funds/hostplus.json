@@ -1,0 +1,44 @@
+{
+  "id": "hostplus",
+  "fundName": "Hostplus",
+  "productName": "Hostplus Indexed Balanced",
+  "logo": "/logos/hostplus.svg",
+  "abn": "68657495890",
+  "usi": "68-657-495-890",
+  "website": "https://www.hostplus.com.au",
+  "fees": {
+    "admin": 78,
+    "investment": 0.19,
+    "total": 0.64
+  },
+  "returns": {
+    "oneYear": 12.8,
+    "threeYear": 7.2,
+    "fiveYear": 7.8
+  },
+  "riskProfile": "Balanced",
+  "minBalance": 0,
+  "features": [
+    "Insurance available",
+    "Mobile app",
+    "Digital advice",
+    "Low fees",
+    "Indexed options"
+  ],
+  "esgRating": 68,
+  "insuranceDetails": {
+    "deathCover": 250000,
+    "tpdCover": 250000,
+    "incomeProtection": 12500,
+    "premium": 2.75
+  },
+  "assetAllocation": {
+    "cash": 5,
+    "fixedInterest": 15,
+    "australianEquities": 23,
+    "internationalEquities": 32,
+    "property": 10,
+    "alternatives": 15
+  },
+  "lastUpdated": "2026-04-01T00:00:00Z"
+}

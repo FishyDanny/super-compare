@@ -1,0 +1,44 @@
+{
+  "id": "aware-super",
+  "fundName": "Aware Super",
+  "productName": "Aware Super High Growth",
+  "logo": "/logos/aware-super.svg",
+  "abn": "53226460365",
+  "usi": "53-226-460-365",
+  "website": "https://www.aware.com.au",
+  "fees": {
+    "admin": 120,
+    "investment": 0.65,
+    "total": 1.15
+  },
+  "returns": {
+    "oneYear": 13.2,
+    "threeYear": 7.5,
+    "fiveYear": 8.2
+  },
+  "riskProfile": "Growth",
+  "minBalance": 0,
+  "features": [
+    "Insurance available",
+    "Mobile app",
+    "Digital advice",
+    "Comprehensive retirement options",
+    "Pension products"
+  ],
+  "esgRating": 78,
+  "insuranceDetails": {
+    "deathCover": 300000,
+    "tpdCover": 300000,
+    "incomeProtection": 15000,
+    "premium": 3.1
+  },
+  "assetAllocation": {
+    "cash": 5,
+    "fixedInterest": 8,
+    "australianEquities": 24,
+    "internationalEquities": 40,
+    "property": 10,
+    "alternatives": 13
+  },
+  "lastUpdated": "2026-04-01T00:00:00Z"
+}

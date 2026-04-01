@@ -1,0 +1,44 @@
+{
+  "id": "rest-super",
+  "fundName": "REST",
+  "productName": "REST Core Strategy",
+  "logo": "/logos/rest-super.svg",
+  "abn": "62653671394",
+  "usi": "62-653-671-394",
+  "website": "https://www.rest.com.au",
+  "fees": {
+    "admin": 52,
+    "investment": 0.47,
+    "total": 0.75
+  },
+  "returns": {
+    "oneYear": 11.5,
+    "threeYear": 6.9,
+    "fiveYear": 7.4
+  },
+  "riskProfile": "Balanced",
+  "minBalance": 0,
+  "features": [
+    "Insurance available",
+    "Mobile app",
+    "Digital advice",
+    "Retail industry fund",
+    "REST Rewards"
+  ],
+  "esgRating": 72,
+  "insuranceDetails": {
+    "deathCover": 150000,
+    "tpdCover": 150000,
+    "incomeProtection": 8500,
+    "premium": 2.35
+  },
+  "assetAllocation": {
+    "cash": 12,
+    "fixedInterest": 10,
+    "australianEquities": 19,
+    "internationalEquities": 32,
+    "property": 12,
+    "alternatives": 15
+  },
+  "lastUpdated": "2026-04-01T00:00:00Z"
+}
