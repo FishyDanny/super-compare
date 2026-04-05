@@ -1,12 +1,10 @@
 import type { SuperFund } from "@/schemas/superFund.schema";
 import { validateSuperFund } from "@/utils/dataValidation";
-import {
-  australianSuper,
-  hostplus,
-  restSuper,
-  awareSuper,
-  unisuper,
-} from "./funds";
+import australianSuper from "./funds/australian-super.json";
+import hostplus from "./funds/hostplus.json";
+import restSuper from "./funds/rest-super.json";
+import awareSuper from "./funds/aware-super.json";
+import unisuper from "./funds/unisuper.json";
 
 /**
  * Loads and validates all super fund data from JSON files.

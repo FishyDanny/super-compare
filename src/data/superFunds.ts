@@ -299,6 +299,7 @@ export const superFunds: SuperFund[] = [
 export interface UserProfile {
   age: number;
   currentBalance: number;
+  salary: number;
   riskTolerance: "low" | "medium" | "high";
   retirementAge: number;
   ethicalInvesting: boolean;

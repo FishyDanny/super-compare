@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button";
 import { TrendingUp, ArrowLeft, Filter, RefreshCw } from "lucide-react";
 import { superFunds, calculateSuitability, UserProfile } from "@/data/superFunds";
 import SuperFundCard from "@/components/SuperFundCard";
+import TaxCalculator from "@/components/TaxCalculator";
+import ProjectionChart from "@/components/ProjectionChart";
+import { calculateCompoundReturns } from "@/utils/compoundReturns";
 import { Card, CardContent } from "@/components/ui/card";
+import { DisclaimerModal, hasSeenDisclaimer } from "@/components/DisclaimerModal";
 
 interface FundWithScore {
   fund: typeof superFunds[0];
@@ -15,13 +19,12 @@ const Results = () => {
   const navigate = useNavigate();
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [rankedFunds, setRankedFunds] = useState<FundWithScore[]>([]);
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
 
   useEffect(() => {
-    // Get user profile from sessionStorage
     const profileData = sessionStorage.getItem("userProfile");
     
     if (!profileData) {
-      // Redirect back to questionnaire if no data
       navigate("/questionnaire");
       return;
     }
@@ -29,17 +32,27 @@ const Results = () => {
     const profile: UserProfile = JSON.parse(profileData);
     setUserProfile(profile);
 
-    // Calculate suitability for each fund
     const fundsWithScores = superFunds.map((fund) => ({
       fund,
       suitability: calculateSuitability(fund, profile),
     }));
 
-    // Sort by suitability (descending)
     fundsWithScores.sort((a, b) => b.suitability - a.suitability);
     
     setRankedFunds(fundsWithScores);
+
+    if (!hasSeenDisclaimer()) {
+      setShowDisclaimer(true);
+    }
   }, [navigate]);
+
+  const handleDisclaimerAccept = () => {
+    setShowDisclaimer(false);
+  };
+
+  if (showDisclaimer) {
+    return <DisclaimerModal open={showDisclaimer} onAccept={handleDisclaimerAccept} />;
+  }
 
   const handleRetakeQuestionnaire = () => {
     sessionStorage.removeItem("userProfile");
@@ -58,6 +71,15 @@ const Results = () => {
     };
     return labels[risk as keyof typeof labels] || risk;
   };
+
+  const topFund = rankedFunds[0]?.fund;
+  const projectionData = topFund && userProfile ? calculateCompoundReturns({
+    principal: userProfile.currentBalance,
+    years: Math.max(0, userProfile.retirementAge - userProfile.age),
+    rate: topFund.returns.fiveYear / 100,
+    inflation: 0.025,
+    salary: userProfile.salary
+  }) : null;
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
@@ -154,6 +176,22 @@ const Results = () => {
                 rank={index + 1}
               />
             ))}
+          </div>
+
+          {projectionData && (
+            <div className="mt-12">
+              <ProjectionChart data={projectionData} />
+            </div>
+          )}
+
+          <div className="mt-12">
+            <h2 className="text-2xl font-bold text-primary mb-2">
+              Understanding Super Contributions Tax
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              See how the 15% contributions tax affects your retirement savings over time
+            </p>
+            <TaxCalculator defaultSalary={userProfile.salary} />
           </div>
 
           {/* Disclaimer */}

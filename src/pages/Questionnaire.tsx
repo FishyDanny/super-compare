@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 const questionnaireSchema = z.object({
   age: z.number().min(18, "Age must be at least 18").max(100, "Age must be less than 100"),
   currentBalance: z.number().min(0, "Balance cannot be negative").max(10000000, "Balance seems too high"),
+  salary: z.number().min(0, "Salary cannot be negative").max(10000000, "Salary seems too high"),
   riskTolerance: z.enum(["low", "medium", "high"], {
     errorMap: () => ({ message: "Please select a risk tolerance" }),
   }),
@@ -30,6 +31,7 @@ const Questionnaire = () => {
   const [formData, setFormData] = useState<Partial<QuestionnaireData>>({
     age: undefined,
     currentBalance: undefined,
+    salary: 90000,
     riskTolerance: undefined,
     retirementAge: 67,
     ethicalInvesting: false,
@@ -45,6 +47,7 @@ const Questionnaire = () => {
         ...formData,
         age: Number(formData.age),
         currentBalance: Number(formData.currentBalance),
+        salary: Number(formData.salary),
         retirementAge: Number(formData.retirementAge),
       });
       
@@ -121,6 +124,22 @@ const Questionnaire = () => {
                     placeholder="e.g., 50000"
                     value={formData.currentBalance || ""}
                     onChange={(e) => setFormData({ ...formData, currentBalance: Number(e.target.value) })}
+                    required
+                    min="0"
+                  />
+                </div>
+
+                {/* Salary */}
+                <div className="space-y-2">
+                  <Label htmlFor="salary" className="text-base font-semibold text-primary">
+                    Annual salary before tax (AUD)
+                  </Label>
+                  <Input
+                    id="salary"
+                    type="number"
+                    placeholder="e.g., 90000"
+                    value={formData.salary || ""}
+                    onChange={(e) => setFormData({ ...formData, salary: Number(e.target.value) })}
                     required
                     min="0"
                   />

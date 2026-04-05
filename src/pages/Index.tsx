@@ -27,8 +27,8 @@ const Index = () => {
             <span className="text-xl font-bold text-primary">RetireMate</span>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost">How It Works</Button>
-            <Button variant="ghost">About</Button>
+            <Button variant="ghost" onClick={() => navigate("/how-it-works")}>How It Works</Button>
+            <Button variant="ghost" onClick={() => navigate("/about")}>About</Button>
             <Button variant="hero" onClick={() => navigate("/questionnaire")}>Get Started</Button>
           </div>
         </div>
@@ -330,9 +330,9 @@ const Index = () => {
             <div>
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-primary-foreground/80">
-                <li><a href="#" className="hover:text-secondary transition-colors">How It Works</a></li>
-                <li><a href="#" className="hover:text-secondary transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-secondary transition-colors">Contact</a></li>
+                <li><button onClick={() => navigate("/how-it-works")} className="hover:text-secondary transition-colors">How It Works</button></li>
+                <li><button onClick={() => navigate("/about")} className="hover:text-secondary transition-colors">About Us</button></li>
+                <li><button onClick={() => navigate("/questionnaire")} className="hover:text-secondary transition-colors">Get Started</button></li>
               </ul>
             </div>
             <div>

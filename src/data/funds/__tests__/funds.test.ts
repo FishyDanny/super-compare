@@ -5,7 +5,14 @@ import hostplus from "@/data/funds/hostplus.json";
 import restSuper from "@/data/funds/rest-super.json";
 import awareSuper from "@/data/funds/aware-super.json";
 import unisuper from "@/data/funds/unisuper.json";
-import { funds } from "@/data/funds";
+
+const funds = [
+  australianSuper,
+  hostplus,
+  restSuper,
+  awareSuper,
+  unisuper,
+];
 
 describe("Super Fund Data Validation", () => {
   describe("AustralianSuper", () => {
