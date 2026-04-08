@@ -313,7 +313,7 @@ This platform aggregates publicly available data from:
 
 ## License
 
-MIT © [Danny Smith](https://github.com/dannysmith)
+MIT © [Danny Li](https://github.com/FishyDanny)
 
 ---
 
