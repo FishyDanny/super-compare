@@ -56,7 +56,7 @@ const Index = () => {
               <Button variant="hero" size="lg" className="text-base" onClick={() => navigate("/questionnaire")}>
                 Start Your Journey <ArrowRight className="ml-2" />
               </Button>
-              <Button variant="outline" size="lg" className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary">
+              <Button variant="outline" size="lg" className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary" onClick={() => navigate("/how-it-works")}>
                 Learn More
               </Button>
             </div>
@@ -157,8 +157,8 @@ const Index = () => {
               {
                 icon: Sparkles,
                 step: "2",
-                title: "AI Magic",
-                description: "Our AI filters 100s of products"
+                title: "Smart Filtering",
+                description: "Our intelligent engine filters hundreds of products to find the best match for your needs"
               },
               {
                 icon: BarChart3,
@@ -209,7 +209,7 @@ const Index = () => {
                 icon: BarChart3
               },
               {
-                title: "AI-Powered Comparison",
+                title: "Smart Comparison",
                 description: "Our intelligent engine filters through hundreds of superannuation products to find matches based on your unique profile.",
                 icon: Sparkles
               },
@@ -300,7 +300,7 @@ const Index = () => {
               Ready to Take Control of Your Retirement?
             </h2>
             <p className="text-lg text-primary-foreground/90 mb-8 leading-relaxed">
-              Join thousands of Australians who are making smarter retirement decisions with RetireMate.
+              Australians making smarter retirement decisions with RetireMate.
             </p>
             <Button 
               variant="hero" 
