@@ -45,7 +45,7 @@ const Index = () => {
                 Start Your Journey <ArrowRight className="ml-2" />
               </Button>
               <Button variant="outline" size="lg" className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary" onClick={() => navigate("/how-it-works")}>
-                Learn More
+                See How It Works
               </Button>
             </div>
           </div>
@@ -109,6 +109,16 @@ const Index = () => {
               </Card>
             </div>
 
+            <p className="text-sm text-muted-foreground mt-4 text-center">
+              Source:{" "}
+              <a
+                href="https://moneysmart.gov.au"
+                className="hover:underline text-secondary"
+              >
+                ASIC Moneysmart Financial Literacy Survey
+              </a>
+            </p>
+
             {/* Key Issues */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
@@ -146,7 +156,7 @@ const Index = () => {
                 icon: Sparkles,
                 step: "2",
                 title: "Smart Filtering",
-                description: "Our intelligent engine filters hundreds of products to find the best match for your needs"
+                description: "Our intelligent engine compares superannuation funds"
               },
               {
                 icon: BarChart3,
@@ -158,7 +168,7 @@ const Index = () => {
                 icon: MessageCircle,
                 step: "4",
                 title: "Learn",
-                description: "Get your questions answered"
+                description: "Get answers about superannuation fees, returns, and contribution caps"
               }
             ].map((item, idx) => (
               <div key={idx} className="relative">
@@ -218,7 +228,7 @@ const Index = () => {
               },
               {
                 title: "Direct Access",
-                description: "We empower you to make informed decisions and connect directly with official super fund websites.",
+                description: "Compare funds side-by-side and go directly to official fund websites when you are ready.",
                 icon: CheckCircle2
               }
             ].map((feature, idx) => (
