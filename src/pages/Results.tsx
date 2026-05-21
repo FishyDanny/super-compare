@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, ArrowLeft, Filter, RefreshCw } from "lucide-react";
 import { superFunds, calculateSuitability, UserProfile } from "@/data/superFunds";
@@ -60,7 +61,14 @@ const Results = () => {
   };
 
   if (!userProfile) {
-    return null;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Calculating your results...</p>
+        </div>
+      </div>
+    );
   }
 
   const getRiskLabel = (risk: string) => {
@@ -83,30 +91,21 @@ const Results = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      {/* Navigation */}
-      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-6 w-6 text-secondary" />
-            <span className="text-xl font-bold text-primary">RetireMate</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" onClick={() => navigate("/")}>
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Home
-            </Button>
-            <Button variant="outline" onClick={handleRetakeQuestionnaire}>
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Retake Quiz
-            </Button>
-          </div>
-        </div>
-      </nav>
-
+      <Navbar />
       {/* Results Header */}
       <div className="bg-gradient-hero py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <div className="flex justify-between items-start mb-4">
+              <Button variant="ghost" onClick={() => navigate("/")}>
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Home
+              </Button>
+              <Button variant="outline" onClick={handleRetakeQuestionnaire}>
+                <RefreshCw className="mr-2 h-4 w-4" />
+                Retake Quiz
+              </Button>
+            </div>
             <h1 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
               Your Personalized Super Fund Recommendations
             </h1>

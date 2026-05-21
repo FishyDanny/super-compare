@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -73,25 +74,7 @@ const HowItWorks = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <TrendingUp className="h-6 w-6 text-secondary" />
-            <span className="text-xl font-bold text-primary">RetireMate</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link to="/how-it-works">
-              <Button variant="ghost">How It Works</Button>
-            </Link>
-            <Link to="/about">
-              <Button variant="ghost">About</Button>
-            </Link>
-            <Button variant="hero" onClick={() => navigate("/questionnaire")}>
-              Get Started
-            </Button>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Section */}
       <section className="bg-gradient-hero py-16 md:py-24">

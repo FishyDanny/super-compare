@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
 import heroImage from "@/assets/hero-retirement.jpg";
 
 const Index = () => {
@@ -19,20 +20,7 @@ const Index = () => {
   
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-6 w-6 text-secondary" />
-            <span className="text-xl font-bold text-primary">RetireMate</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" onClick={() => navigate("/how-it-works")}>How It Works</Button>
-            <Button variant="ghost" onClick={() => navigate("/about")}>About</Button>
-            <Button variant="hero" onClick={() => navigate("/questionnaire")}>Get Started</Button>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-hero">
