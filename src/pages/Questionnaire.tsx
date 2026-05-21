@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { track } from '@vercel/analytics';
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +11,30 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { ANALYTICS_EVENTS } from "@/analytics/events";
+
+const toAgeRange = (age: number): string => {
+  if (age <= 25) return '18-25';
+  if (age <= 35) return '26-35';
+  if (age <= 45) return '36-45';
+  if (age <= 55) return '46-55';
+  return '56+';
+};
+
+const toInvestmentRange = (amount: number): string => {
+  if (amount <= 50000) return '0-50k';
+  if (amount <= 100000) return '50k-100k';
+  if (amount <= 250000) return '100k-250k';
+  if (amount <= 500000) return '250k-500k';
+  return '500k+';
+};
+
+const toRetirementDurationRange = (years: number): string => {
+  if (years <= 5) return '0-5';
+  if (years <= 10) return '5-10';
+  if (years <= 20) return '10-20';
+  return '20+';
+};
 
 const questionnaireSchema = z.object({
   age: z.number().min(18, "Age must be at least 18").max(100, "Age must be less than 100"),
@@ -42,6 +67,10 @@ const Questionnaire = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    track(ANALYTICS_EVENTS.QUESTIONNAIRE_STARTED, { entry_point: 'direct' });
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -57,7 +86,13 @@ const Questionnaire = () => {
         retirementAge: Number(formData.retirementAge),
       });
 
-      // Store in sessionStorage for the results page
+      track(ANALYTICS_EVENTS.QUESTIONNAIRE_COMPLETED, {
+        risk_profile: validatedData.riskTolerance,
+        age_range: toAgeRange(validatedData.age),
+        investment_amount_range: toInvestmentRange(validatedData.currentBalance),
+        retirement_duration_range: toRetirementDurationRange(validatedData.retirementAge - validatedData.age),
+      });
+
       sessionStorage.setItem("userProfile", JSON.stringify(validatedData));
 
       // Navigate to results

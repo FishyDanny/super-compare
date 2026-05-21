@@ -13,7 +13,9 @@ import {
   Wallet,
   CalendarDays,
 } from "lucide-react";
+import { track } from "@vercel/analytics";
 import { SuperFund } from "@/data/superFunds";
+import { ANALYTICS_EVENTS } from "@/analytics/events";
 import {
   Tooltip,
   TooltipContent,
@@ -78,6 +80,15 @@ const SuperFundCard = ({ fund, suitability, rank }: SuperFundCardProps) => {
   const websiteUrl = fund.website
     ? fund.website
     : `https://www.google.com/search?q=${encodeURIComponent(fund.fundName + " superannuation")}`;
+
+  const handleFundClick = () => {
+    track(ANALYTICS_EVENTS.FUND_CARD_CLICKED, {
+      fund_id: fund.id,
+      fund_name: fund.fundName,
+      rank,
+      suitability_score: suitability,
+    });
+  };
 
   return (
     <Card className="border-2 hover:shadow-xl transition-all hover:-translate-y-1 relative overflow-hidden">
@@ -248,7 +259,7 @@ const SuperFundCard = ({ fund, suitability, rank }: SuperFundCardProps) => {
 
         {/* Action Button */}
         <Button variant="hero" className="w-full" asChild>
-          <a href={websiteUrl} target="_blank" rel="noopener noreferrer">
+          <a href={websiteUrl} target="_blank" rel="noopener noreferrer" onClick={handleFundClick}>
             Visit Fund Website
             <ExternalLink className="ml-2 h-4 w-4" />
           </a>

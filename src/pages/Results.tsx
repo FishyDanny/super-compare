@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { track } from "@vercel/analytics";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, ArrowLeft, Filter, RefreshCw } from "lucide-react";
@@ -10,6 +11,7 @@ import ProjectionChart from "@/components/ProjectionChart";
 import { calculateCompoundReturns } from "@/utils/compoundReturns";
 import { Card, CardContent } from "@/components/ui/card";
 import { DisclaimerModal, hasSeenDisclaimer } from "@/components/DisclaimerModal";
+import { ANALYTICS_EVENTS } from "@/analytics/events";
 
 interface FundWithScore {
   fund: typeof superFunds[0];
@@ -21,6 +23,15 @@ const Results = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [rankedFunds, setRankedFunds] = useState<FundWithScore[]>([]);
   const [showDisclaimer, setShowDisclaimer] = useState(false);
+
+  const getAgeRange = (age: number): string => {
+    if (age < 25) return "18-24";
+    if (age < 35) return "25-34";
+    if (age < 45) return "35-44";
+    if (age < 55) return "45-54";
+    if (age < 65) return "55-64";
+    return "65+";
+  };
 
   useEffect(() => {
     const profileData = sessionStorage.getItem("userProfile");
@@ -41,6 +52,12 @@ const Results = () => {
     fundsWithScores.sort((a, b) => b.suitability - a.suitability);
     
     setRankedFunds(fundsWithScores);
+
+    track(ANALYTICS_EVENTS.RESULTS_VIEWED, {
+      age_range: getAgeRange(profile.age),
+      risk_profile: profile.riskTolerance,
+      funds_count: fundsWithScores.length,
+    });
 
     if (!hasSeenDisclaimer()) {
       setShowDisclaimer(true);
