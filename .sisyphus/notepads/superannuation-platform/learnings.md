@@ -178,3 +178,40 @@
 - Tests for valid/invalid IDs, case-insensitive search, empty results
 - Tests fund properties validation after load
 - Tests console.warn not called for valid funds
+
+## FAQ Page (Task 9 - 2026-05-21)
+
+### File Created
+- src/pages/FAQ.tsx - 125 lines, 3 sections, 10 Q&A items
+
+### Implementation Pattern
+- Follows About.tsx layout pattern: Navbar + container with section structure
+- Uses shadcn Accordion with 	ype=\"single\" collapsible for collapsing behaviour
+- Each Accordion section gets its own <Accordion> instance for independent collapse groups
+- Section comments ({/* Getting Started */} etc.) match existing codebase convention from About.tsx
+- Contact CTA uses 	ext-secondary class matching Navbar's link colour scheme
+- Router import already existed in App.tsx (line 12: import FAQ from \"./pages/FAQ\", line 30: <Route path=\"/faq\" element={<FAQ />} />)
+
+### Verification
+- Zero type errors via 
+px tsc --noEmit
+- Zero LSP diagnostics
+- No new dependencies required
+
+## Compound Returns Edge Case Tests (Task 15 - 2026-05-21)
+
+### Tests Added to compoundReturns.test.ts (4 new, 35 total)
+- **Very high inflation (50%)**: Calculator handles extreme inflation without NaN/Infinity. Inflation-adjusted values heavily eroded (below 5% of nominal at year 10) but remain valid finite numbers.
+- **100-year horizon**: No JavaScript number overflow to Infinity. 7.5% rate over 100 years on $50k principal produces ~$69M — comfortably within JS number range. All yearly entries verify `Number.isFinite()`.
+- **Zero salary (explicit)**: `salary: 0` results in $0 contributions and $0 tax. Balance grows from pure compound interest on principal only.
+- **Undefined salary (default)**: Omitting salary produces same behaviour as explicit 0 — no contributions. Default destructuring `salary = 0` works correctly.
+
+### Test Patterns Used
+- `Number.isFinite()` for overflow detection rather than checking for Infinity directly — catches both Infinity and NaN
+- `toBeCloseTo(expected, 2)` for mathematical precision checks (cents accuracy)
+- `expect.any(Number)` + structural assertions follow existing file conventions
+
+### Test Count
+- Main test file: 19 tests (15 original + 4 new)
+- Accuracy test file: 16 tests
+- Total compoundReturns: 35 tests, all passing

@@ -37,13 +37,13 @@ const toRetirementDurationRange = (years: number): string => {
 };
 
 const questionnaireSchema = z.object({
-  age: z.number().min(18, "Age must be at least 18").max(100, "Age must be less than 100"),
-  currentBalance: z.number().min(0, "Balance cannot be negative").max(10000000, "Balance seems too high"),
-  salary: z.number().min(0, "Salary cannot be negative").max(10000000, "Salary seems too high"),
+  age: z.number().min(18, "Age must be at least 18").max(80, "Age must be 80 or under"),
+  currentBalance: z.number().min(0, "Balance cannot be negative").max(10000000, "Balance cannot exceed $10 million"),
+  salary: z.number().min(0, "Salary cannot be negative").max(1000000, "Salary cannot exceed $1 million"),
   riskTolerance: z.enum(["low", "medium", "high"], {
     errorMap: () => ({ message: "Please select a risk tolerance" }),
   }),
-  retirementAge: z.number().min(55, "Retirement age must be at least 55").max(75, "Retirement age must be less than 75"),
+  retirementAge: z.number().min(55, "Retirement age must be at least 55").max(75, "Retirement age must be 75 or under"),
   ethicalInvesting: z.boolean(),
   insuranceNeeded: z.boolean(),
 });
@@ -153,7 +153,7 @@ const Questionnaire = () => {
                     onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })}
                     required
                     min="18"
-                    max="100"
+                    max="80"
                   />
                   {errors.age && (
                     <p className="text-sm text-destructive">{errors.age}</p>
