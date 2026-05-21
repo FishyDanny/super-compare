@@ -374,4 +374,134 @@ describe('calculateCompoundReturns', () => {
     // This is implicitly tested by having different nominal vs today dollars
     expect(result.finalBalanceTodayDollars).toBeLessThan(result.finalBalance)
   })
+
+  /**
+   * Extreme edge case: very high inflation (50%)
+   * Calculator should still produce valid output without errors
+   * Inflation-adjusted values will be heavily eroded but must not be NaN/Infinity
+   */
+  it('should handle very high inflation of 50 percent', () => {
+    const result = calculateCompoundReturns({
+      principal: 100000,
+      years: 10,
+      rate: 0.075,
+      inflation: 0.50,
+    })
+
+    // Should produce valid yearly balances
+    expect(result.yearlyBalances).toHaveLength(10)
+
+    // Nominal values should grow normally with compound interest
+    result.yearlyBalances.forEach((balance) => {
+      expect(Number.isFinite(balance.nominal)).toBe(true)
+      expect(balance.nominal).toBeGreaterThan(0)
+    })
+
+    // Inflation-adjusted values should be heavily eroded but still valid numbers
+    result.yearlyBalances.forEach((balance) => {
+      expect(Number.isFinite(balance.inflationAdjusted)).toBe(true)
+      expect(balance.inflationAdjusted).toBeGreaterThan(0)
+    })
+
+    // With 50% inflation, year-10 inflation-adjusted should be far below nominal
+    const finalInflationAdj = result.yearlyBalances[9].inflationAdjusted
+    const finalNominal = result.yearlyBalances[9].nominal
+    expect(finalInflationAdj).toBeLessThan(finalNominal * 0.05) // < 5% of nominal
+
+    // Final balance today dollars should also be eroded
+    expect(Number.isFinite(result.finalBalanceTodayDollars)).toBe(true)
+    expect(result.finalBalanceTodayDollars).toBeGreaterThan(0)
+    expect(result.finalBalanceTodayDollars).toBeLessThan(
+      result.finalBalance * 0.05
+    )
+  })
+
+  /**
+   * Extreme edge case: very long horizon (100 years)
+   * Calculator should handle large compounding without overflow to Infinity or NaN
+   * With 7.5% rate over 100 years, principal grows by factor of ~1,377
+   */
+  it('should handle 100 year horizon without overflow', () => {
+    const principal = 50000
+    const rate = 0.075
+    const result = calculateCompoundReturns({
+      principal,
+      years: 100,
+      rate,
+      inflation: 0.025,
+    })
+
+    // Should have 100 yearly entries
+    expect(result.yearlyBalances).toHaveLength(100)
+
+    // Final balance must not be Infinity or NaN
+    expect(Number.isFinite(result.finalBalance)).toBe(true)
+    expect(result.finalBalance).toBeGreaterThan(principal)
+
+    // Final balance today dollars must not be Infinity or NaN
+    expect(Number.isFinite(result.finalBalanceTodayDollars)).toBe(true)
+    expect(result.finalBalanceTodayDollars).toBeGreaterThan(0)
+
+    // Each yearly entry should have finite values
+    result.yearlyBalances.forEach((balance) => {
+      expect(Number.isFinite(balance.nominal)).toBe(true)
+      expect(Number.isFinite(balance.inflationAdjusted)).toBe(true)
+      expect(balance.nominal).toBeGreaterThan(0)
+    })
+
+    // Final year should be the largest nominal value
+    const year100Nominal = result.yearlyBalances[99].nominal
+    const year1Nominal = result.yearlyBalances[0].nominal
+    expect(year100Nominal).toBeGreaterThan(year1Nominal)
+  })
+
+  /**
+   * Edge case: zero salary
+   * When salary is explicitly 0, no contributions should be added
+   * Only the principal compounds with the given rate
+   */
+  it('should have no contributions when salary is zero', () => {
+    const result = calculateCompoundReturns({
+      principal: 100000,
+      years: 20,
+      rate: 0.07,
+      salary: 0,
+    })
+
+    // No contributions or tax should be accrued
+    expect(result.totalContributions).toBe(0)
+    expect(result.totalTaxPaid).toBe(0)
+
+    // Final balance should match pure compound interest on principal
+    const expectedFinal = 100000 * Math.pow(1.07, 20)
+    expect(result.finalBalance).toBeCloseTo(expectedFinal, 2)
+
+    // Should still produce valid yearly balances
+    expect(result.yearlyBalances).toHaveLength(20)
+  })
+
+  /**
+   * Edge case: undefined salary (defaults to 0)
+   * When salary is omitted from the input, the function should default to 0
+   * resulting in no contributions — same behaviour as explicit 0 salary
+   */
+  it('should default salary to zero when not provided', () => {
+    const result = calculateCompoundReturns({
+      principal: 50000,
+      years: 15,
+      rate: 0.08,
+    })
+
+    // No contributions should be made when salary defaults to 0
+    expect(result.totalContributions).toBe(0)
+    expect(result.totalTaxPaid).toBe(0)
+
+    // Balance should grow from compounding principal only
+    expect(result.finalBalance).toBeGreaterThan(50000)
+    expect(result.yearlyBalances).toHaveLength(15)
+
+    // Verify pure compound: final = principal × (1 + rate)^years
+    const expectedFinal = 50000 * Math.pow(1.08, 15)
+    expect(result.finalBalance).toBeCloseTo(expectedFinal, 2)
+  })
 })
