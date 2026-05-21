@@ -9,6 +9,7 @@ import Questionnaire from "./pages/Questionnaire";
 import Results from "./pages/Results";
 import HowItWorks from "./pages/HowItWorks";
 import About from "./pages/About";
+import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/results" element={<Results />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/about" element={<About />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </ErrorBoundary>

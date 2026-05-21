@@ -277,12 +277,42 @@ const About = () => {
                 </a>
               </Button>
             </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Disclaimer */}
-      <section className="py-20 bg-background">
+        <section className="py-12 bg-background">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-primary">
+              Built by Australians, for Australians
+            </h2>
+            <p className="text-lg text-center text-muted-foreground max-w-2xl mx-auto">
+              RetireMate was created by a small team passionate about making superannuation accessible. 
+              We believe every Australian deserves clear, honest information about their retirement savings 
+              — without the jargon.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-12 bg-gradient-subtle">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-primary">
+              Get in Touch
+            </h2>
+            <p className="text-lg text-muted-foreground mb-6">
+              Have questions or feedback? We'd love to hear from you.
+            </p>
+            <a 
+              href="mailto:support@retiremate.com.au"
+              className="text-secondary hover:underline text-lg font-medium"
+            >
+              support@retiremate.com.au
+            </a>
+          </div>
+        </section>
+
+        {/* Disclaimer */}
+        <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <Card className="border-amber-200 bg-amber-50 dark:bg-amber-950 dark:border-amber-800">
