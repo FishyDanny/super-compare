@@ -2,9 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Logo } from "@/components/Logo";
 import { 
-  TrendingUp,
-  Target, 
   Users, 
   BookOpen, 
   Shield, 
@@ -57,7 +56,7 @@ const About = () => {
                 </p>
               </div>
               <div className="bg-muted/30 rounded-lg p-8">
-                <Target className="h-48 w-48 text-secondary/20 mx-auto" />
+                <Logo className="h-24 w-auto text-secondary/80 mx-auto" />
               </div>
             </div>
           </div>

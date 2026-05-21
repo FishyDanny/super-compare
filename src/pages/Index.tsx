@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from "lucide-react";
+import { EmailCapture } from "@/components/EmailCapture";
 import { Navbar } from "@/components/Navbar";
 import heroImage from "@/assets/hero-retirement.jpg";
 
@@ -290,6 +291,17 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Newsletter Signup */}
+      <section className="py-16 px-4 bg-gradient-to-br from-card to-muted/30">
+        <div className="container mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-semibold mb-4">Stay Updated</h2>
+          <p className="text-muted-foreground mb-6">
+            Subscribe for the latest superannuation insights and comparison updates.
+          </p>
+          <EmailCapture />
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-hero">
         <div className="container mx-auto px-4">
@@ -336,8 +348,8 @@ const Index = () => {
             <div>
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-primary-foreground/80">
-                <li><a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-secondary transition-colors">Terms of Service</a></li>
+                <li><button onClick={() => navigate("/privacy")} className="hover:text-secondary transition-colors">Privacy Policy</button></li>
+                <li><button onClick={() => navigate("/terms")} className="hover:text-secondary transition-colors">Terms of Service</button></li>
               </ul>
             </div>
           </div>

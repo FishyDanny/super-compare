@@ -236,14 +236,14 @@ const HowItWorks = () => {
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-primary-foreground/80">
                 <li>
-                  <a href="#" className="hover:text-secondary transition-colors">
+                  <button onClick={() => navigate("/privacy")} className="hover:text-secondary transition-colors">
                     Privacy Policy
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-secondary transition-colors">
+                  <button onClick={() => navigate("/terms")} className="hover:text-secondary transition-colors">
                     Terms of Service
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
