@@ -1,38 +1,11 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'fs';
+import path from 'path';
 
-const indexHtml = `
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <title>RetireMate - Your Trusted Mate for a Smarter Retirement</title>
-    <meta name="description" content="Compare superannuation funds with ease. RetireMate consolidates information from ASIC, APRA, and ATO into one simple dashboard for confident retirement planning." />
-    <meta name="author" content="RetireMate" />
-
-    <meta property="og:title" content="RetireMate - Your Trusted Mate for a Smarter Retirement" />
-    <meta property="og:description" content="Compare superannuation funds with ease. RetireMate consolidates information from ASIC, APRA, and ATO into one simple dashboard for confident retirement planning." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://super-compare-opal.vercel.app/" />
-    <meta property="og:locale" content="en_AU" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <!-- <meta property="og:image" content="https://super-compare-opal.vercel.app/og-image.png" /> -->
-    <link rel="canonical" href="https://super-compare-opal.vercel.app/" />
-    <meta name="robots" content="index, follow" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@RetireMate" />
-    <!-- <meta name="twitter:image" content="https://super-compare-opal.vercel.app/og-image.png" /> -->
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
-`;
+const indexHtml = fs.readFileSync(
+  path.resolve(__dirname, '../../index.html'),
+  'utf-8',
+);
 
 function getMetaContent(html: string, propertyOrName: string): string | null {
   const parser = new DOMParser();
@@ -79,7 +52,30 @@ describe('SEO Meta Tags', () => {
     expect(indexHtml).not.toContain('retiremate.com.au');
   });
 
-  it('should leave og:image commented out', () => {
-    expect(indexHtml).toContain('<!-- <meta property="og:image"');
+  it('should have og:image set to the SVG URL', () => {
+    expect(getMetaContent(indexHtml, 'og:image')).toBe(
+      'https://super-compare-opal.vercel.app/og-image.svg',
+    );
+  });
+
+  it('should have twitter:image set to the SVG URL', () => {
+    expect(getMetaContent(indexHtml, 'twitter:image')).toBe(
+      'https://super-compare-opal.vercel.app/og-image.svg',
+    );
+  });
+
+  it('should NOT have og:image commented out', () => {
+    expect(indexHtml).not.toContain('<!-- <meta property="og:image"');
+  });
+
+  it('should NOT have twitter:image commented out', () => {
+    expect(indexHtml).not.toContain('<!-- <meta name="twitter:image"');
+  });
+});
+
+describe('OG Image SVG', () => {
+  it('should have public/og-image.svg file present', () => {
+    const svgPath = path.resolve(__dirname, '../../public/og-image.svg');
+    expect(fs.existsSync(svgPath)).toBe(true);
   });
 });

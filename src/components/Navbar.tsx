@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-import { TrendingUp, Menu } from "lucide-react";
+import { Menu, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -7,6 +8,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -24,12 +26,17 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   );
 
 export const Navbar = () => {
+  const { theme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
     <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <TrendingUp className="h-6 w-6 text-secondary" />
-          <span className="text-xl font-bold text-primary">RetireMate</span>
+          <Logo className="h-6" />
         </Link>
 
         <div className="hidden md:flex items-center gap-4">
@@ -38,6 +45,13 @@ export const Navbar = () => {
               {label}
             </NavLink>
           ))}
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle dark mode">
+            {theme === "dark" ? (
+              <Sun className="h-5 w-5" />
+            ) : (
+              <Moon className="h-5 w-5" />
+            )}
+          </Button>
           <Button variant="hero" asChild>
             <Link to="/questionnaire">Get Started</Link>
           </Button>
@@ -56,6 +70,13 @@ export const Navbar = () => {
                   {label}
                 </NavLink>
               ))}
+              <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle dark mode">
+                {theme === "dark" ? (
+                  <Sun className="h-5 w-5" />
+                ) : (
+                  <Moon className="h-5 w-5" />
+                )}
+              </Button>
               <Button variant="hero" asChild className="w-full">
                 <Link to="/questionnaire">Get Started</Link>
               </Button>
